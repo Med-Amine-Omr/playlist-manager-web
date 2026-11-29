@@ -1,0 +1,31 @@
+<section class="picker" aria-labelledby="picker-title">
+    <h2 id="picker-title">Add songs</h2>
+
+    <mat-form-field appearance="outline" class="search" subscriptSizing="dynamic">
+        <mat-label>Search the catalog</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput placeholder="Title, artist or album" [value]="query()" (input)="onSearchInput($event)" />
+    </mat-form-field>
+
+    <ul class="results">
+        @for (row of rows(); track row.song.id) {
+        <li class="result">
+            <div class="song">
+                <span class="title">{{ row.song.title }}</span>
+                <span class="subtitle">{{ row.song.artist }} · {{ row.song.durationSeconds | duration }}</span>
+            </div>
+
+            @if (row.added) {
+            <mat-icon class="added" aria-label="Already in the playlist">check_circle</mat-icon>
+            } @else {
+            <button mat-icon-button [disabled]="disabled()" [attr.aria-label]="'Add ' + row.song.title"
+                (click)="songSelected.emit(row.song)">
+                <mat-icon>add_circle_outline</mat-icon>
+            </button>
+            }
+        </li>
+        } @empty {
+        <li class="empty">No song found.</li>
+        }
+    </ul>
+</section>
