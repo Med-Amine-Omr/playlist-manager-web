@@ -30,6 +30,14 @@ Requirements: Node.js 24, the API running on http://localhost:8080.
 
 Open http://localhost:4200.
 
+## Features
+
+### Song catalog (`/catalog`)
+- Debounced free-text search (300 ms) on title, artist and album, genre filter loaded from the API.
+- Server-side pagination: only the current page is downloaded.
+- State managed with signals: `computed` search criteria, `linkedSignal` page index that resets to the first page when a filter changes. RxJS is used only where it shines (`debounceTime`, `switchMap` cancelling outdated requests), bridged with `toObservable` / `toSignal`: no manual subscriptions.
+- The stream survives errors: a failed request shows an error state, the next search works again.
+
 ## Environments
 
 | Configuration | File | Command |
