@@ -15,7 +15,7 @@ import {
   Playlist,
   Visibility,
 } from '../../../core/api/playlists/playlist.model';
-import { applyServerErrors, requiredText } from '../../../shared/forms/form-validation';
+import { applyServerErrors, requiredText } from '../../../shared/shared/forms/form-validation';
 
 export interface PlaylistFormDialogData {
   playlist?: Playlist;

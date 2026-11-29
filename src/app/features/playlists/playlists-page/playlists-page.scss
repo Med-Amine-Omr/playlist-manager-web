@@ -1,3 +1,116 @@
-.placeholder {
+:host {
+    display: block;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.page-title {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+
+    h1 {
+        margin: 0;
+    }
+}
+
+.result-count {
     color: var(--mat-sys-on-surface-variant);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.owner-field {
+    flex: 1 1 260px;
+}
+
+.visibility-field {
+    flex: 0 1 200px;
+}
+
+.invisible {
+    visibility: hidden;
+}
+
+.playlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 8px 0 16px;
+}
+
+.playlist-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--mat-sys-primary-container);
+    color: var(--mat-sys-on-primary-container);
+}
+
+.card-menu {
+    margin-left: auto;
+}
+
+.description {
+    min-height: 2.6em;
+    color: var(--mat-sys-on-surface-variant);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.875rem;
+}
+
+.visibility {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    mat-icon {
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+    }
+}
+
+.card-footer {
+    margin-top: auto;
+    padding: 8px 16px 12px;
+    font-size: 0.75rem;
+    color: var(--mat-sys-on-surface-variant);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 48px 16px;
+    color: var(--mat-sys-on-surface-variant);
+}
+
+.empty-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
 }
