@@ -34,7 +34,9 @@
     <mat-card appearance="outlined" class="playlist-card">
         <mat-card-header>
             <mat-icon matCardAvatar class="card-avatar" aria-hidden="true">queue_music</mat-icon>
-            <mat-card-title>{{ playlist.name }}</mat-card-title>
+            <mat-card-title>
+                <a class="card-link" [routerLink]="['/playlists', playlist.id]">{{ playlist.name }}</a>
+            </mat-card-title>
             <mat-card-subtitle>by {{ playlist.owner }}</mat-card-subtitle>
 
             <button mat-icon-button class="card-menu" [matMenuTriggerFor]="actions"

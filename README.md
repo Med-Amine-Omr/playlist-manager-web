@@ -45,6 +45,13 @@ Open http://localhost:4200.
 - Deletion asks for confirmation, with the focus on "Cancel" by default.
 - The list reloads through a version counter in the reactive query: no manual refresh calls.
 
+### Playlist detail (`/playlists/:id`)
+- Route parameter bound to a signal input (`withComponentInputBinding`), page title set to the playlist name.
+- Drag & drop reordering (Angular CDK) with **optimistic updates**: the list changes instantly, the server response then becomes the displayed state; on failure the change is rolled back, and the page reloads on `409` / `404` (concurrent modification, duplicate, deleted playlist).
+- Reordering logic is a pure function sharing the backend's test cases: front and back always agree.
+- Keyboard accessible: each track also has "Move up / Move down / Remove" actions, since CDK drag & drop is pointer-only.
+- Catalog side panel to add songs; songs already in the playlist are marked and cannot be added twice.
+
 ## Environments
 
 | Configuration | File | Command |
