@@ -1,2 +1,84 @@
-<h1>Catalog</h1>
-<p class="placeholder">Search the song catalog here.</p>
+<header class="page-header">
+    <h1>Catalog</h1>
+    <span class="result-count">{{ result().totalElements }} songs</span>
+</header>
+
+<div class="filters">
+    <mat-form-field appearance="outline" class="search-field" subscriptSizing="dynamic">
+        <mat-label>Search</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput placeholder="Title, artist or album" [value]="query()" (input)="onSearchInput($event)" />
+        @if (query()) {
+        <button matSuffix mat-icon-button aria-label="Clear search" (click)="clearSearch()">
+            <mat-icon>close</mat-icon>
+        </button>
+        }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="genre-field" subscriptSizing="dynamic">
+        <mat-label>Genre</mat-label>
+        <mat-select [value]="genre()" (selectionChange)="onGenreChange($event.value)">
+            <mat-option [value]="null">All genres</mat-option>
+            @for (item of genres(); track item) {
+            <mat-option [value]="item">{{ item | genreLabel }}</mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+</div>
+
+<div class="table-container">
+    <mat-progress-bar mode="indeterminate" [class.invisible]="!loading()" />
+
+    <table mat-table [dataSource]="result().content" class="songs-table">
+        <ng-container matColumnDef="title">
+            <th mat-header-cell *matHeaderCellDef>Title</th>
+            <td mat-cell *matCellDef="let song">
+                <div class="song-title">{{ song.title }}</div>
+                <div class="song-album">{{ song.album }}</div>
+            </td>
+        </ng-container>
+
+        <ng-container matColumnDef="artist">
+            <th mat-header-cell *matHeaderCellDef>Artist</th>
+            <td mat-cell *matCellDef="let song">{{ song.artist }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="genre">
+            <th mat-header-cell *matHeaderCellDef>Genre</th>
+            <td mat-cell *matCellDef="let song">
+                <span class="genre-badge">{{ song.genre | genreLabel }}</span>
+            </td>
+        </ng-container>
+
+        <ng-container matColumnDef="releaseYear">
+            <th mat-header-cell *matHeaderCellDef class="numeric">Year</th>
+            <td mat-cell *matCellDef="let song" class="numeric">{{ song.releaseYear }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="bpm">
+            <th mat-header-cell *matHeaderCellDef class="numeric">BPM</th>
+            <td mat-cell *matCellDef="let song" class="numeric">{{ song.bpm }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="duration">
+            <th mat-header-cell *matHeaderCellDef class="numeric">Duration</th>
+            <td mat-cell *matCellDef="let song" class="numeric">{{ song.durationSeconds | duration }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+        <tr class="mat-mdc-row" *matNoDataRow>
+            <td class="mat-mdc-cell empty-state" [attr.colspan]="displayedColumns.length">
+                @if (failed()) {
+                The songs could not be loaded.
+                } @else if (!loading()) {
+                No song matches your search.
+                }
+            </td>
+        </tr>
+    </table>
+
+    <mat-paginator [length]="result().totalElements" [pageIndex]="pageIndex()" [pageSize]="pageSize()"
+        [pageSizeOptions]="pageSizeOptions" (page)="onPageChange($event)" aria-label="Select catalog page" />
+</div>
