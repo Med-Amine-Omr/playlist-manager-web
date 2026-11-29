@@ -13,10 +13,13 @@ body {
 }
 
 .snackbar-error {
-  @include mat.snack-bar-overrides(
-    (
-      container-color: var(--mat-sys-error-container),
+  @include mat.snack-bar-overrides((container-color: var(--mat-sys-error-container),
       supporting-text-color: var(--mat-sys-on-error-container),
-    )
-  );
+    ));
+}
+
+.danger-button {
+  @include mat.button-overrides((filled-container-color: var(--mat-sys-error),
+      filled-label-text-color: var(--mat-sys-on-error),
+    ));
 }

@@ -1,2 +1,89 @@
-<h1>Playlists</h1>
-<p class="placeholder">Your playlists will appear here.</p>
+<header class="page-header">
+    <div class="page-title">
+        <h1>Playlists</h1>
+        <span class="result-count">{{ result().totalElements }} playlists</span>
+    </div>
+    <button mat-flat-button (click)="openCreateDialog()">
+        <mat-icon>add</mat-icon>
+        New playlist
+    </button>
+</header>
+
+<div class="filters">
+    <mat-form-field appearance="outline" class="owner-field" subscriptSizing="dynamic">
+        <mat-label>Owner</mat-label>
+        <mat-icon matPrefix>person</mat-icon>
+        <input matInput placeholder="Exact username" [value]="ownerFilter()" (input)="onOwnerInput($event)" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="visibility-field" subscriptSizing="dynamic">
+        <mat-label>Visibility</mat-label>
+        <mat-select [value]="visibilityFilter()" (selectionChange)="onVisibilityChange($event.value)">
+            <mat-option [value]="null">All</mat-option>
+            <mat-option value="PUBLIC">Public</mat-option>
+            <mat-option value="PRIVATE">Private</mat-option>
+        </mat-select>
+    </mat-form-field>
+</div>
+
+<mat-progress-bar mode="indeterminate" [class.invisible]="!loading()" />
+
+@if (result().content.length > 0) {
+<div class="playlist-grid">
+    @for (playlist of result().content; track playlist.id) {
+    <mat-card appearance="outlined" class="playlist-card">
+        <mat-card-header>
+            <mat-icon matCardAvatar class="card-avatar" aria-hidden="true">queue_music</mat-icon>
+            <mat-card-title>{{ playlist.name }}</mat-card-title>
+            <mat-card-subtitle>by {{ playlist.owner }}</mat-card-subtitle>
+
+            <button mat-icon-button class="card-menu" [matMenuTriggerFor]="actions"
+                [attr.aria-label]="'Actions for ' + playlist.name">
+                <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu #actions="matMenu">
+                <button mat-menu-item (click)="openEditDialog(playlist)">
+                    <mat-icon>edit</mat-icon>
+                    <span>Edit</span>
+                </button>
+                <button mat-menu-item (click)="confirmDelete(playlist)">
+                    <mat-icon>delete</mat-icon>
+                    <span>Delete</span>
+                </button>
+            </mat-menu>
+        </mat-card-header>
+
+        <mat-card-content>
+            <p class="description">{{ playlist.description || 'No description' }}</p>
+            <div class="meta">
+                <span class="visibility">
+                    <mat-icon aria-hidden="true">{{ playlist.visibility === 'PUBLIC' ? 'public' : 'lock' }}</mat-icon>
+                    {{ playlist.visibility === 'PUBLIC' ? 'Public' : 'Private' }}
+                </span>
+                <span>
+                    {{ playlist.trackCount }} {{ playlist.trackCount === 1 ? 'track' : 'tracks' }}
+                    · {{ playlist.totalDurationSeconds | duration }}
+                </span>
+            </div>
+        </mat-card-content>
+
+        <mat-card-footer class="card-footer">
+            Updated {{ playlist.updatedAt | date: 'medium' }}
+        </mat-card-footer>
+    </mat-card>
+    }
+</div>
+} @else if (!loading()) {
+<section class="empty-state">
+    @if (failed()) {
+    <p>The playlists could not be loaded.</p>
+    } @else {
+    <mat-icon class="empty-icon" aria-hidden="true">library_music</mat-icon>
+    <p>No playlist found.</p>
+    <button mat-stroked-button (click)="openCreateDialog()">Create a playlist</button>
+    }
+</section>
+}
+
+<mat-paginator [length]="result().totalElements" [pageIndex]="pageIndex()" [pageSize]="pageSize()"
+    [pageSizeOptions]="pageSizeOptions" (page)="onPageChange($event)" aria-label="Select playlists page" />
