@@ -9,6 +9,14 @@ export const routes: Routes = [
             import('./features/playlists/playlists-page/playlists-page').then((m) => m.PlaylistsPage),
     },
     {
+        path: 'playlists/:id',
+        title: 'Playlist · Playlist Manager',
+        loadComponent: () =>
+            import('./features/playlists/playlist-detail/playlist-detail-page/playlist-detail-page').then(
+                (m) => m.PlaylistDetailPage,
+            ),
+    },
+    {
         path: 'catalog',
         title: 'Catalog · Playlist Manager',
         loadComponent: () =>

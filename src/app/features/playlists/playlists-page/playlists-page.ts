@@ -23,6 +23,7 @@ import {
   PlaylistFormDialog,
   PlaylistFormDialogData,
 } from '../playlist-form-dialog/playlist-form-dialog';
+import { RouterLink } from '@angular/router';
 
 const DEFAULT_PAGE_SIZE = 12;
 
@@ -40,7 +41,8 @@ const DEFAULT_PAGE_SIZE = 12;
     MatPaginatorModule,
     MatProgressBarModule,
     MatSelectModule,
-  ],
+    RouterLink
+],
   templateUrl: './playlists-page.html',
   styleUrl: './playlists-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
