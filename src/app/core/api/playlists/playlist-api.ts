@@ -6,6 +6,7 @@ import { Page } from '../page.model';
 import {
     CreatePlaylistRequest,
     Playlist,
+    PlaylistDetail,
     PlaylistSearchCriteria,
     UpdatePlaylistRequest,
 } from './playlist.model';
@@ -26,6 +27,10 @@ export class PlaylistApi {
         return this.http.get<Page<Playlist>>(`${this.baseUrl}/playlists`, { params });
     }
 
+    get(id: string): Observable<PlaylistDetail> {
+        return this.http.get<PlaylistDetail>(`${this.baseUrl}/playlists/${id}`);
+    }
+
     create(request: CreatePlaylistRequest): Observable<Playlist> {
         return this.http.post<Playlist>(`${this.baseUrl}/playlists`, request);
     }
@@ -36,5 +41,20 @@ export class PlaylistApi {
 
     delete(id: string): Observable<void> {
         return this.http.delete<void>(`${this.baseUrl}/playlists/${id}`);
+    }
+
+    addTrack(playlistId: string, songId: string): Observable<PlaylistDetail> {
+        return this.http.post<PlaylistDetail>(`${this.baseUrl}/playlists/${playlistId}/tracks`, { songId });
+    }
+
+    removeTrack(playlistId: string, songId: string): Observable<PlaylistDetail> {
+        return this.http.delete<PlaylistDetail>(`${this.baseUrl}/playlists/${playlistId}/tracks/${songId}`);
+    }
+
+    moveTrack(playlistId: string, fromPosition: number, toPosition: number): Observable<PlaylistDetail> {
+        return this.http.post<PlaylistDetail>(`${this.baseUrl}/playlists/${playlistId}/tracks/move`, {
+            fromPosition,
+            toPosition,
+        });
     }
 }
