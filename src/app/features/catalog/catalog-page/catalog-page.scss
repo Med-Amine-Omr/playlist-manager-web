@@ -1,3 +1,75 @@
-.placeholder {
+:host {
+    display: block;
+}
+
+.page-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+
+    h1 {
+        margin: 0;
+    }
+}
+
+.result-count {
+    color: var(--mat-sys-on-surface-variant);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.search-field {
+    flex: 1 1 320px;
+}
+
+.genre-field {
+    flex: 0 1 220px;
+}
+
+.table-container {
+    border: 1px solid var(--mat-sys-outline-variant);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.invisible {
+    visibility: hidden;
+}
+
+.songs-table {
+    width: 100%;
+}
+
+.song-title {
+    font-weight: 500;
+}
+
+.song-album {
+    font-size: 0.8rem;
+    color: var(--mat-sys-on-surface-variant);
+}
+
+.numeric {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.genre-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    background: var(--mat-sys-secondary-container);
+    color: var(--mat-sys-on-secondary-container);
+}
+
+.empty-state {
+    padding: 32px;
+    text-align: center;
     color: var(--mat-sys-on-surface-variant);
 }
