@@ -1,59 +1,54 @@
-# PlaylistManagerWeb
+# Playlist Manager — Web
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.3.
+Angular front-end of the Music Playlist Management System.
+Backend: [playlist-manager-api](https://github.com/Med-Amine-Omr/playlist-manager-api)
 
-## Development server
+## Tech stack
+- Angular (standalone components, signals, zoneless, new control flow)
+- Angular Material + CDK (drag & drop)
+- Vitest, ESLint, GitHub Actions
 
-To start a local development server, run:
+## Architecture
 
-```bash
-ng serve
-```
+| Folder | Content |
+|---|---|
+| `core/` | App-wide singletons: configuration, HTTP error handling, notifications |
+| `shared/` | Reusable UI without business logic |
+| `features/` | One lazy-loaded folder per feature (catalog, playlists, player) |
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- The API URL comes from Angular environment files (`fileReplacements`) and is injected
+  through the `API_BASE_URL` token: services never import the environment directly.
+- A functional HTTP interceptor turns every RFC 9457 Problem Details response into a typed
+  `ApiError`. Field validation errors are displayed in forms; other errors in a notification.
+- All components use `OnPush` change detection.
 
-## Code scaffolding
+## Run locally
+Requirements: Node.js 24, the API running on http://localhost:8080.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+    npm install
+    npm start
 
-```bash
-ng generate component component-name
-```
+Open http://localhost:4200.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Environments
 
-```bash
-ng generate --help
-```
+| Configuration | File | Command |
+|---|---|---|
+| development | `environment.development.ts` | `ng serve` (default), `ng build -c development` |
+| production | `environment.ts` | `ng build` (default) |
 
-## Building
+## Quality
 
-To build the project run:
+    npm run lint
+    npm test -- --watch=false
+    npm run build
 
-```bash
-ng build
-```
+## Branching strategy
+Simplified GitFlow, same as the API: `main` (production, protected), `develop` (integration,
+default, protected), `feature/*` and `release/*` merged through pull requests with a green CI.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Roadmap
+- [x] v0.1.0 — Foundation: layout, routing, environments, error handling, CI
+- [ ] v0.2.0 — Song catalog
+- [ ] v0.3.0 — Playlists management
+- [ ] v0.4.0 — Playlist detail with drag & drop
