@@ -1,0 +1,101 @@
+<a mat-button routerLink="/playlists" class="back-link">
+    <mat-icon>arrow_back</mat-icon>
+    Playlists
+</a>
+
+@switch (state().status) {
+@case ('loading') {
+<mat-progress-bar mode="indeterminate" />
+}
+
+@case ('error') {
+<section class="message-state">
+    @if (state().status === 'error' && $any(state()).notFound) {
+    <mat-icon aria-hidden="true">search_off</mat-icon>
+    <h1>Playlist not found</h1>
+    <p>It may have been deleted.</p>
+    } @else {
+    <mat-icon aria-hidden="true">error_outline</mat-icon>
+    <h1>The playlist could not be loaded</h1>
+    }
+    <a mat-stroked-button routerLink="/playlists">Back to playlists</a>
+</section>
+}
+
+@case ('loaded') {
+@if (playlist(); as current) {
+<header class="detail-header">
+    <div class="cover" aria-hidden="true">
+        <mat-icon>queue_music</mat-icon>
+    </div>
+    <div class="info">
+        <span class="kicker">
+            {{ current.visibility === 'PUBLIC' ? 'Public playlist' : 'Private playlist' }}
+        </span>
+        <h1>{{ current.name }}</h1>
+        @if (current.description) {
+        <p class="description">{{ current.description }}</p>
+        }
+        <p class="meta">
+            by {{ current.owner }} · {{ current.trackCount }}
+            {{ current.trackCount === 1 ? 'track' : 'tracks' }} ·
+            {{ current.totalDurationSeconds | duration }}
+        </p>
+    </div>
+</header>
+
+<mat-progress-bar mode="indeterminate" [class.invisible]="!saving()" />
+
+<div class="detail-layout">
+    <section aria-label="Tracks">
+        @if (current.tracks.length === 0) {
+        <div class="empty-state">
+            <mat-icon aria-hidden="true">playlist_add</mat-icon>
+            <p>This playlist is empty. Add songs from the catalog.</p>
+        </div>
+        } @else {
+        <div cdkDropList class="track-list" [cdkDropListData]="current.tracks" [cdkDropListDisabled]="saving()"
+            (cdkDropListDropped)="onDrop($event)">
+            @for (track of current.tracks; track track.song.id) {
+            <div class="track-row" cdkDrag>
+                <mat-icon class="drag-handle" cdkDragHandle aria-hidden="true">drag_indicator</mat-icon>
+                <span class="position">{{ $index + 1 }}</span>
+                <div class="song">
+                    <span class="song-title">{{ track.song.title }}</span>
+                    <span class="song-subtitle">{{ track.song.artist }} · {{ track.song.album }}</span>
+                </div>
+                <span class="genre-badge">{{ track.song.genre | genreLabel }}</span>
+                <span class="numeric">{{ track.song.durationSeconds | duration }}</span>
+
+                <button mat-icon-button [matMenuTriggerFor]="trackMenu" [disabled]="saving()"
+                    [attr.aria-label]="'Actions for ' + track.song.title">
+                    <mat-icon>more_vert</mat-icon>
+                </button>
+                <mat-menu #trackMenu="matMenu">
+                    <button mat-menu-item [disabled]="$first" (click)="moveUp($index)">
+                        <mat-icon>arrow_upward</mat-icon>
+                        <span>Move up</span>
+                    </button>
+                    <button mat-menu-item [disabled]="$last" (click)="moveDown($index)">
+                        <mat-icon>arrow_downward</mat-icon>
+                        <span>Move down</span>
+                    </button>
+                    <button mat-menu-item (click)="confirmRemove(track)">
+                        <mat-icon>delete</mat-icon>
+                        <span>Remove</span>
+                    </button>
+                </mat-menu>
+
+                <div class="track-placeholder" *cdkDragPlaceholder></div>
+            </div>
+            }
+        </div>
+        }
+    </section>
+
+    <app-song-picker [excludedSongIds]="existingSongIds()" [disabled]="saving() || current.trackCount >= maxTracks"
+        (songSelected)="addSong($event)" />
+</div>
+}
+}
+}
